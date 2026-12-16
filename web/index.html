@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Pathfinder</title>
+<meta name="description" content="Compare your skills, resume and interests with 1,000+ occupations. Get five matches, your skill gaps and a study plan.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5f4a'/%3E%3Cpath d='M8 22l5-6 4 3 7-9' fill='none' stroke='%23f5f1ea' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap row">
+    <a class="name" href="#top" id="site-title">Career Pathfinder</a>
+    <nav aria-label="Main"><a href="#start">Begin</a><a href="#method">Method</a><a href="#results" id="nav-results" hidden>Results</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro wrap" id="top">
+    <p class="kicker">Career exploration</p>
+    <h1>Which occupations fit what you know and what you enjoy?</h1>
+    <p class="lede" id="tagline">Compare your skills, resume and interests with occupations from the U.S. O*NET database. You get five matches, the skills you already have, the ones you still need, and a study plan for closing the gap.</p>
+    <p class="facts" id="facts"></p>
+  </section>
+
+  <section class="wrap" id="start">
+    <p class="stepline"><span id="step-label">Step 1 of 3</span><span class="bar"><i id="step-bar"></i></span></p>
+    <form id="form" autocomplete="off" novalidate>
+
+      <div class="sheet" data-panel="1">
+        <h2><span class="num">1</span>Skills and background</h2>
+        <p class="hint">Use any combination of the fields below. More information gives a better match.</p>
+
+        <label class="lab" for="skill-input">Skills</label>
+        <div class="addrow">
+          <input id="skill-input" list="skill-list" placeholder="e.g. Python, SQL, bookkeeping, patient care">
+          <select id="skill-level" aria-label="Skill level"><option value="">any level</option><option>beginner</option><option>intermediate</option><option>advanced</option></select>
+          <button type="button" class="btn" id="skill-add">Add</button>
+        </div>
+        <datalist id="skill-list"></datalist>
+        <ul id="tags" class="tags" aria-label="Skills you added"></ul>
+
+        <label class="lab" for="file">Resume <span class="opt">PDF, DOCX or TXT</span></label>
+        <label class="drop" id="drop"><input type="file" id="file" accept=".pdf,.docx,.txt" hidden><span id="drop-text">Drop a file here, or choose one</span></label>
+        <p class="hint" id="file-status" role="status"></p>
+        <label class="lab" for="resume-text">or paste text from your resume</label>
+        <textarea id="resume-text" rows="6" placeholder="Experience, projects, education, tools you have used."></textarea>
+
+        <div class="two">
+          <div><label class="lab" for="education">Highest education</label><select id="education"><option value="">Not specified</option></select></div>
+          <div><label class="lab" for="years">Years of experience</label><input id="years" type="number" min="0" max="50" step="0.5" placeholder="0"></div>
+        </div>
+        <div class="nav"><span></span><button type="button" class="btn solid" data-next>Continue</button></div>
+      </div>
+
+      <div class="sheet" data-panel="2" hidden>
+        <h2><span class="num">2</span><span id="q-title">Interests and work style</span></h2>
+        <p class="hint" id="q-hint">Rate each statement from 1 to 5. There are no right answers. You can skip this step, but interests are a major part of the match.</p>
+        <p class="progress-text"><span id="q-count">0 answered</span><span class="bar"><i id="q-progress"></i></span></p>
+        <div id="questions"></div>
+        <div class="nav">
+          <button type="button" class="btn" data-prev>Back</button>
+          <span class="grp"><button type="button" class="btn quiet" id="skip-q">Skip</button><button type="button" class="btn solid" data-next>Continue</button></span>
+        </div>
+      </div>
+
+      <div class="sheet" data-panel="3" hidden>
+        <h2><span class="num">3</span>Study time and review</h2>
+        <label class="lab" for="hours">Hours per week you can study: <b id="hours-val">8</b></label>
+        <input id="hours" type="range" min="2" max="40" value="8">
+        <details class="adv"><summary>Adjust how much each source counts</summary>
+          <div id="weights" class="weights"></div>
+          <p class="hint">Sources you do not provide are ignored and the rest are rebalanced automatically.</p>
+        </details>
+        <div class="review" id="summary"></div>
+        <div class="nav"><button type="button" class="btn" data-prev>Back</button><button type="submit" class="btn solid lg" id="go">Show my matches</button></div>
+        <p class="error" id="error" role="alert" hidden></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="wrap" id="results" hidden>
+    <div class="reshead">
+      <div><h2>Your five closest occupations</h2><p class="hint" id="evidence"></p></div>
+      <div class="tools"><button class="btn" id="dl-md">Report (.md)</button><button class="btn" id="dl-json">Data (.json)</button><button class="btn" id="print">Print</button></div>
+    </div>
+    <div id="notes"></div>
+    <ol id="cards" class="cards"></ol>
+    <p class="hint fine">Scores summarise how closely your inputs match each occupation's profile. They are not predictions of success. Use them to decide what to explore, and talk to people who work in these roles.</p>
+  </section>
+
+  <section class="wrap" id="method">
+    <h2><span class="num">&sect;</span>How the score is built</h2>
+    <p>Each occupation receives a score from up to six sources of evidence. Sources you do not supply are left out and the remaining weights are rescaled to add up to 100%.</p>
+    <table class="mtable" id="mtable"><thead><tr><th>Source</th><th>What is compared</th><th class="r">Weight</th></tr></thead><tbody></tbody></table>
+    <p class="hint">Top results are re-ranked so that the five matches are not near-duplicates of each other. Missing information about an occupation (for example its typical education level) is estimated from the most similar occupations and marked as estimated.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="credit"></p>
+    <p class="fine">Data: O*NET&reg; Database (U.S. Department of Labor, Employment and Training Administration), used under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license; O*NET&reg; is a trademark of USDOL/ETA. The data was modified (normalised, merged and extended) for this project, and USDOL/ETA has not endorsed it. R&eacute;sum&eacute; and career datasets from Kaggle. Your r&eacute;sum&eacute; is processed in memory and is not stored.</p>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
